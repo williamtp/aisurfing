@@ -1,0 +1,21 @@
+{
+  "name": "ai-surfing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal weekly AI digest: news, practical tips and AI leader interviews, ranked by recency.",
+  "scripts": {
+    "build": "node pipeline/build.mjs full",
+    "collect": "node pipeline/build.mjs prepare",
+    "merge": "node pipeline/build.mjs merge",
+    "build:nollm": "node -e \"process.env.NO_LLM='1'; import('./pipeline/build.mjs')\"",
+    "serve": "node scripts/serve.mjs",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}

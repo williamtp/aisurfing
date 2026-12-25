@@ -21,12 +21,27 @@ Claude rates relevance for a software engineer. The `0.5^(age/30)` factor halves
 | Path | What it is |
 |---|---|
 | `pipeline/sources.json` | **Edit this:** leaders, YouTube channels (by @handle), blog/podcast RSS feeds |
-| `pipeline/build.mjs` | Weekly pipeline: collect → summarize → rank → write `app/data/feed.json` |
-| `pipeline/llm.mjs` | Claude prompts for summaries, scoring, leader detection and the weekly digest |
+| `pipeline/build.mjs` | Pipeline modes: `collect` (fetch + hand off), `merge` (import summaries + rank), `full` (API route) |
+| `pipeline/llm.mjs` | Claude prompts and schemas for summaries, scoring, leader detection and the weekly digest |
 | `pipeline/feeds.mjs` | RSS / Atom / YouTube feed parsing (no API keys needed) |
+| `pipeline/WEEKLY_TASK.md` | Instructions the weekly Claude task follows |
 | `app/` | The phone app (installable web app, no build step) |
-| `data/cache.json` | Already-summarized items, so each week only new items cost API calls |
-| `.github/workflows/weekly.yml` | Runs the pipeline every Monday and publishes the app |
+| `data/cache.json` | Already-summarized items, so each week only new items need summaries |
+| `data/handoff/` | Temporary batch files between the pipeline and Claude (git-ignored) |
+| `.github/workflows/weekly.yml` | Publishes `app/` to GitHub Pages whenever the feed is pushed |
+
+## How the weekly update works (no API key needed)
+
+Summaries are written by a Claude session in the Claude desktop app, using your Claude subscription:
+
+1. `npm run collect` fetches all sources and writes the items that need summaries to `data/handoff/in/`.
+2. Claude reads `data/handoff/INSTRUCTIONS.md` and writes one summary file per batch to `data/handoff/out/`.
+3. `npm run merge` validates and imports them, re-ranks, then asks for the weekly digest the same way. A second `npm run merge` finishes.
+4. The weekly scheduled task in the Claude app runs these steps every Monday (see `pipeline/WEEKLY_TASK.md`) and pushes the new feed to GitHub, which republishes the app. The PC needs to be on with the Claude app running; a missed run catches up next time.
+
+Invalid or unknown entries are rejected at merge, so a bad summary can't break the feed.
+
+**Alternative with an API key:** put `ANTHROPIC_API_KEY=...` in a `.env` file (git-ignored) and run `npm run build`, which does everything in one command. Without a key, `npm run build` tries the Claude Code CLI, then falls back to basic summaries.
 
 ## Run it locally
 
@@ -36,37 +51,18 @@ Requires Node 20+.
 npm install
 ```
 
-Sign in for the Claude API (browser sign-in), or set an API key instead:
-
-```powershell
-ant auth login
-```
-
-```powershell
-$env:ANTHROPIC_API_KEY = "<your key>"
-```
-
-Build the feed and start the app:
-
-```powershell
-npm run build
-```
-
 ```powershell
 npm run serve
 ```
 
-Open http://localhost:5173. Without Claude credentials the pipeline still works, using the feed descriptions instead of AI summaries (`npm run build:nollm`).
+Open http://localhost:5173. Summaries are in English by default; set `SUMMARY_LANGUAGE` to `French` or `Chinese (Simplified)` before `npm run collect` to change them.
 
-Cost: the model is `claude-opus-5-5` at low effort (override with `AI_MODEL`). A first run processes ~6 months of content; later weekly runs only process new items, typically a few dollars a month. Summaries are in English by default; set `SUMMARY_LANGUAGE` to `French` or `Chinese (Simplified)` to change.
+## Put it on your phone
 
-## Put it on your phone (weekly updates, free)
-
-1. Create a GitHub repository and push this folder (`npm install` first so `package-lock.json` exists).
-2. In the repository: **Settings → Secrets and variables → Actions** → add `ANTHROPIC_API_KEY`.
-3. **Settings → Pages** → Source: **GitHub Actions**.
-4. **Actions → Weekly AI digest → Run workflow** once. After that it runs every Monday.
-5. Open the Pages URL on your phone → browser menu → **Add to Home screen** (Android: "Install app").
+1. Create a GitHub repository and push this folder.
+2. In the repository: **Settings → Pages** → Source: **GitHub Actions**.
+3. **Actions → Publish app → Run workflow** once. After that, every weekly push republishes automatically.
+4. Open the Pages URL on your phone → browser menu → **Add to Home screen** (Android: "Install app").
 
 Note: GitHub Pages on a *private* repository needs a paid plan. The published content is only public summaries and links, but if you'd rather keep it private, Cloudflare Pages or Netlify (free) can deploy the `app/` folder instead.
 

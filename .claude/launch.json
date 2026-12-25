@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "ai-surfing", "runtimeExecutable": "node", "runtimeArgs": ["scripts/serve.mjs", "5173"], "port": 5173 }
+  ]
+}

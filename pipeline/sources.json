@@ -1,0 +1,73 @@
+{
+  "_comment": "Edit freely. YouTube entries use the channel @handle; the pipeline resolves it to a channel id. Feeds that fail are skipped with a warning.",
+
+  "leaders": [
+    { "name": "Sam Altman", "org": "OpenAI", "aliases": ["Altman"] },
+    { "name": "Dario Amodei", "org": "Anthropic", "aliases": ["Amodei"] },
+    { "name": "Demis Hassabis", "org": "Google DeepMind", "aliases": ["Hassabis"] },
+    { "name": "Jensen Huang", "org": "NVIDIA", "aliases": ["黄仁勋"] },
+    { "name": "Satya Nadella", "org": "Microsoft", "aliases": ["Nadella"] },
+    { "name": "Sundar Pichai", "org": "Google", "aliases": ["Pichai"] },
+    { "name": "Mark Zuckerberg", "org": "Meta", "aliases": ["Zuckerberg"] },
+    { "name": "Elon Musk", "org": "xAI", "aliases": [] },
+    { "name": "Mustafa Suleyman", "org": "Microsoft AI", "aliases": ["Suleyman"] },
+    { "name": "Arthur Mensch", "org": "Mistral AI", "aliases": [] },
+    { "name": "Andrej Karpathy", "org": "Eureka Labs", "aliases": ["Karpathy"] },
+    { "name": "Ilya Sutskever", "org": "SSI", "aliases": ["Sutskever"] },
+    { "name": "Yann LeCun", "org": "AMI Labs", "aliases": ["LeCun", "Yann Le Cun"] },
+    { "name": "Geoffrey Hinton", "org": "Univ. of Toronto", "aliases": ["Hinton"] },
+    { "name": "Yoshua Bengio", "org": "Mila / LawZero", "aliases": ["Bengio"] },
+    { "name": "Fei-Fei Li", "org": "World Labs", "aliases": ["李飞飞"] },
+    { "name": "Andrew Ng", "org": "DeepLearning.AI", "aliases": ["吴恩达"] },
+    { "name": "Jeff Dean", "org": "Google", "aliases": [] },
+    { "name": "Noam Shazeer", "org": "Google", "aliases": ["Shazeer"] },
+    { "name": "Greg Brockman", "org": "OpenAI", "aliases": ["Brockman"] },
+    { "name": "Jared Kaplan", "org": "Anthropic", "aliases": [] },
+    { "name": "Boris Cherny", "org": "Anthropic", "aliases": [] },
+    { "name": "Kevin Scott", "org": "Microsoft", "aliases": [] },
+    { "name": "Mira Murati", "org": "Thinking Machines", "aliases": ["Murati"] },
+    { "name": "Clem Delangue", "org": "Hugging Face", "aliases": [] },
+    { "name": "Aravind Srinivas", "org": "Perplexity", "aliases": [] },
+    { "name": "Liang Wenfeng", "org": "DeepSeek", "aliases": ["梁文锋"] },
+    { "name": "Kai-Fu Lee", "org": "01.AI", "aliases": ["李开复"] },
+    { "name": "Robin Li", "org": "Baidu", "aliases": ["李彦宏"] },
+    { "name": "Guillermo Rauch", "org": "Vercel", "aliases": [] }
+  ],
+
+  "youtube": [
+    { "handle": "@lexfridman", "name": "Lex Fridman", "kind": "interview", "lang": "en" },
+    { "handle": "@DwarkeshPatel", "name": "Dwarkesh Patel", "kind": "interview", "lang": "en" },
+    { "handle": "@NoPriorsPodcast", "name": "No Priors", "kind": "interview", "lang": "en" },
+    { "handle": "@LatentSpacePod", "name": "Latent Space", "kind": "interview", "lang": "en" },
+    { "handle": "@bg2pod", "name": "BG2 Pod", "kind": "interview", "lang": "en" },
+    { "handle": "@sequoiacapital", "name": "Sequoia (Training Data)", "kind": "interview", "lang": "en" },
+    { "handle": "@a16z", "name": "a16z", "kind": "interview", "lang": "en" },
+    { "handle": "@ycombinator", "name": "Y Combinator", "kind": "interview", "lang": "en" },
+    { "handle": "@MachineLearningStreetTalk", "name": "ML Street Talk", "kind": "interview", "lang": "en" },
+    { "handle": "@anthropic-ai", "name": "Anthropic", "kind": "news", "lang": "en" },
+    { "handle": "@OpenAI", "name": "OpenAI", "kind": "news", "lang": "en" },
+    { "handle": "@GoogleDeepMind", "name": "Google DeepMind", "kind": "news", "lang": "en" },
+    { "handle": "@aiDotEngineer", "name": "AI Engineer", "kind": "practical", "lang": "en" },
+    { "handle": "@AndrejKarpathy", "name": "Andrej Karpathy", "kind": "practical", "lang": "en" },
+    { "handle": "@HungyiLeeNTU", "name": "李宏毅 Hung-yi Lee", "kind": "practical", "lang": "zh" }
+  ],
+
+  "feeds": [
+    { "url": "https://openai.com/news/rss.xml", "name": "OpenAI News", "kind": "news", "lang": "en" },
+    { "url": "https://deepmind.google/blog/rss.xml", "name": "Google DeepMind Blog", "kind": "news", "lang": "en" },
+    { "url": "https://blog.google/technology/ai/rss/", "name": "Google AI Blog", "kind": "news", "lang": "en" },
+    { "url": "https://huggingface.co/blog/feed.xml", "name": "Hugging Face Blog", "kind": "research", "lang": "en" },
+    { "url": "https://simonwillison.net/atom/everything/", "name": "Simon Willison", "kind": "practical", "lang": "en" },
+    { "url": "https://www.latent.space/feed", "name": "Latent Space", "kind": "practical", "lang": "en" },
+    { "url": "https://www.oneusefulthing.org/feed", "name": "One Useful Thing (Ethan Mollick)", "kind": "practical", "lang": "en" },
+    { "url": "https://newsletter.pragmaticengineer.com/feed", "name": "The Pragmatic Engineer", "kind": "career", "lang": "en" },
+    { "url": "https://www.interconnects.ai/feed", "name": "Interconnects", "kind": "research", "lang": "en" },
+    { "url": "https://importai.substack.com/feed", "name": "Import AI", "kind": "news", "lang": "en" },
+    { "url": "https://github.blog/ai-and-ml/feed/", "name": "GitHub Blog (AI)", "kind": "practical", "lang": "en" },
+    { "url": "https://www.dwarkesh.com/feed", "name": "Dwarkesh (essays & transcripts)", "kind": "interview", "lang": "en" },
+    { "url": "https://lexfridman.com/feed/podcast/", "name": "Lex Fridman Podcast (audio)", "kind": "interview", "lang": "en" },
+    { "url": "https://hnrss.org/best?points=400", "name": "Hacker News (best)", "kind": "news", "lang": "en", "requireAiKeyword": true }
+  ],
+
+  "aiKeywords": ["AI", "LLM", "GPT", "Claude", "Gemini", "Llama", "agent", "OpenAI", "Anthropic", "DeepMind", "model", "Copilot", "machine learning", "neural", "transformer", "inference", "Mistral", "DeepSeek", "Qwen"]
+}
